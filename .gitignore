@@ -1,0 +1,33 @@
+# Python dependencies
+*.pyc
+__pycache__/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Data files (may contain sensitive or generated content)
+data/images/*
+data/*.csv
+data/*.json
+!data/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

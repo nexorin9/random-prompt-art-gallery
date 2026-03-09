@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Prompt Art Gallery - 随机提示艺术画廊</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>🎨 Random Prompt Art Gallery</h1>
+        <p>探索 AI 艺术创作的边界 - 随机生成无意义短语，生成图像，为你所爱的评分</p>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/gallery">画廊</a>
+            <a href="/stats">统计</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- 生成区域 -->
+            <section id="generate-section" class="card">
+                <h2>生成随机艺术</h2>
+                <div class="generate-content">
+                    <button id="generate-btn" class="btn-primary">生成随机艺术</button>
+                    <div id="loading" class="loading hidden">正在生成...</div>
+                </div>
+
+                <!-- 显示生成的图像 -->
+                <div id="result-section" class="hidden">
+                    <div class="result-image">
+                        <img id="generated-image" src="" alt="生成的图像">
+                    </div>
+                    <div class="result-info">
+                        <h3>提示词 (Prompt)</h3>
+                        <p id="prompt-text" class="prompt-text"></p>
+                        <div class="rating-section">
+                            <label for="rating">你的评分：</label>
+                            <div class="rating-slider">
+                                <input type="range" id="rating" min="1" max="5" value="3" step="1">
+                                <span id="rating-value" class="rating-value">3</span>
+                            </div>
+                            <textarea id="comment" placeholder="添加评论（可选）"></textarea>
+                            <button id="submit-btn" class="btn-secondary">提交评分</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 教程 -->
+            <section class="info-card">
+                <h2>关于这个项目</h2>
+                <p>这是一个实验性项目，旨在探索人工智能艺术创作的边界。</p>
+                <ul>
+                    <li><strong>随机提示词：</strong>系统自动生成毫无意义的短语</li>
+                    <li><strong>AI 生成图像：</strong>使用 DALL-E API 根据提示词创建图像</li>
+                    <li><strong>用户评分：</strong>为这些"无意图创作"打分</li>
+                </ul>
+                <p><em>"艺术存在于意图与随机性的边界之间"</em></p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Random Prompt Art Gallery | 一个 AI 艺术实验项目</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

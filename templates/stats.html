@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats - 统计</title>
+    <link rel="stylesheet" src="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>🎨 Random Prompt Art Gallery</h1>
+        <nav>
+            <a href="/">首页</a>
+            <a href="/gallery">画廊</a>
+            <a href="/stats" class="active">统计</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2>统计信息</h2>
+
+            <!-- 总体统计 -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>总评价数</h3>
+                    <p class="stat-value">{{ stats.total }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>平均评分</h3>
+                    <p class="stat-value">{{ stats.average_rating }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>最高评分</h3>
+                    <p class="stat-value">{{ stats.max_rating }}/5</p>
+                </div>
+                <div class="stat-card">
+                    <h3>最低评分</h3>
+                    <p class="stat-value">{{ stats.min_rating }}/5</p>
+                </div>
+            </div>
+
+            <!-- 评分分布 -->
+            <div class="chart-section">
+                <h3>评分分布</h3>
+                <div class="rating-bar-container">
+                    {% for rating in stats.rating_distribution.keys()|list|sort %}
+                    <div class="rating-bar-wrapper">
+                        <span>{{ rating }}星</span>
+                        <div class="rating-bar">
+                            <div class="rating-bar-fill" style="width: {% if stats.total > 0 %}{{ (stats.rating_distribution[rating] / stats.total * 100)|round(1) }}%{% else %}0{% endif %}"></div>
+                            <span class="rating-bar-label">{{ stats.rating_distribution[rating] }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 最受欢迎的作品 -->
+            {% if stats.most_rated_count > 0 %}
+            <div class="section">
+                <h3>最受欢迎的作品 (Most Loved)</h3>
+                <div class="gallery-grid">
+                    {% for eval in evaluations | sort(attribute='rating', reverse=true) | limit(5) %}
+                    <div class="gallery-item small">
+                        <div class="gallery-image">
+                            <img src="{{ eval.image_url }}" alt="{{ eval.prompt }}">
+                        </div>
+                        <div class="gallery-info">
+                            <p class="gallery-prompt">{{ eval.prompt }}</p>
+                            <span class="stars">★★★★★</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Random Prompt Art Gallery | 一个 AI 艺术实验项目</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
